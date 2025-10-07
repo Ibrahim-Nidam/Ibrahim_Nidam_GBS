@@ -2,12 +2,12 @@
 -- Table Users (classe mère)
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
-    nom VARCHAR(50) NOT NULL,
-    prenom VARCHAR(50) NOT NULL,
+    lastName VARCHAR(50) NOT NULL,
+    firstName VARCHAR(50) NOT NULL,
     cin VARCHAR(20) UNIQUE NOT NULL,
-    telephone VARCHAR(20),
-    date_naissance DATE NOT NULL,
-    sexe VARCHAR(10) NOT NULL CHECK (sexe IN ('HOMME', 'FEMME')),
+    phoneNumber VARCHAR(20),
+    dayOfBirth DATE NOT NULL,
+    sex VARCHAR(10) NOT NULL CHECK (sex IN ('HOMME', 'FEMME')),
     blood_group VARCHAR(3) NOT NULL CHECK (blood_group IN ('A','B','AB','O')),
     rhesus VARCHAR(2) NOT NULL CHECK (rhesus IN ('+','-')),
     user_type VARCHAR(20) NOT NULL CHECK (user_type IN ('DONOR', 'RECEIVER')),
@@ -24,7 +24,7 @@ CREATE INDEX idx_users_user_type ON users(user_type);
 -- Table Donors
 CREATE TABLE donors (
     user_id INT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-    poids DECIMAL(4,1) NOT NULL,
+    weight DECIMAL(4,1) NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'DISPONIBLE' CHECK (status IN ('DISPONIBLE','INDISPONIBLE')),
     has_disease BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT NOW(),
