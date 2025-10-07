@@ -2,7 +2,7 @@
 
 ## 📌 Project Description
 
-This project is a **web application** developed in **Java 8+** using **JEE** for managing blood donors and recipients.  
+This project is a **web application** developed in **Java 17+** using **JEE** for managing blood donors and recipients.  
 The system aims to automate and optimize the process of matching donors with recipients based on blood type compatibility and medical urgency.
 
 Key objectives of the application:
@@ -13,7 +13,7 @@ Key objectives of the application:
 * Track donations and update donor/recipient status accordingly
 * Provide user-friendly interfaces for creating, listing, modifying, and deleting donors and recipients
 
-The application follows **SOLID principles**, uses **MVC architecture**, **Repository/Singleton patterns**, and persists data via **JPA/Hibernate** with **MySQL or PostgreSQL**.
+The application follows **SOLID principles**, uses **MVC architecture**, **Repository/Singleton patterns**, and persists data via **JPA/Hibernate** with **PostgreSQL**.
 
 ---
 
@@ -26,7 +26,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 
 ## 🛠️ Technologies Used
 
-* **Java 8+**
+* **Java 17+**
 * **JSP + JSTL** for dynamic web pages
 * **Servlets** for HTTP request handling
 * **JPA/Hibernate** for ORM
@@ -159,7 +159,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 
 ## 📋 Prerequisites
 
-* **JDK 1.8+** installed (`java -version`)
+* **JDK 17+** installed (`java -version`)
 * **MySQL or PostgreSQL** installed and accessible
 * **Apache Tomcat** installed and configured
 * **An IDE** (Eclipse, IntelliJ IDEA, NetBeans)
@@ -179,16 +179,16 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 2. **Create the database (PostgreSQL example):**
 
     ```bash
-    CREATE DATABASE blood_bank;
+    CREATE DATABASE blood_bank_db;
     ```
 
-2. **Create the database (PostgreSQL example):**
+2. **Configure environment variables (.env file):**
 
     ```bash
-    <property name="javax.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/blood_bank"/>
-    <property name="javax.persistence.jdbc.user" value="postgres"/>
-    <property name="javax.persistence.jdbc.password" value="yourPassword"/>
-    <property name="javax.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+    DB_URL=jdbc:postgresql://localhost:5432/blood_bank_db
+    DB_USER=postgres
+    DB_PASSWORD=yourPassword
+    DB_DRIVER=org.postgresql.Driver
     ```
 
 4. **Build the project using Maven::**
@@ -198,10 +198,33 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     ```
 
 5. **Deploy the WAR file to Apache Tomcat and start the server:**
+
+    * Copy the generated target/sang-bank.war file into your Tomcat webapps/ folder.
+    * Start Tomcat (via IDE or command line).
+
 6. **Access the application via browser:**
 
     ```bash
-    http://localhost:8080/BloodBankManagementSystem
+    http://localhost:8080/sang-bank
+    ```
+
+---
+
+## 🧪 Running Tests
+
+1. **Test Categories :**
+
+| Test Class              | Description                                                       |
+| ----------------------- | ----------------------------------------------------------------- |
+| `ValidationServiceTest` | Verifies donor/receiver eligibility rules                         |
+| `MatchingServiceTest`   | Validates donor–receiver compatibility                            |
+| `CompatibilityUtilTest` | Checks blood type compatibility matrix                            |
+| `JpaUtilTest`           | Confirms JPA + Database connection via `persistence.xml` & `.env` |
+
+2. **Run all tests with Maven :**
+
+    ```bash
+    mvn test
     ```
 
 
