@@ -13,7 +13,7 @@ Key objectives of the application:
 * Track donations and update donor/recipient status accordingly
 * Provide user-friendly interfaces for creating, listing, modifying, and deleting donors and recipients
 
-The application follows **SOLID principles**, uses **MVC architecture**, **Repository/Singleton patterns**, and persists data via **JPA/Hibernate** with **PostgreSQL**.
+The application follows **SOLID principles**, uses **MVC architecture**, **Repository/Singleton patterns**, and persists data via **JPA/Hibernate** with **PostgresSQL**.
 
 ---
 
@@ -95,6 +95,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │   │   │
     │   │   └── webapp/
     │   │       ├── WEB-INF/
+    │   │       │   ├── index.jsp                # Page d'accueil / menu navigation
     │   │       │   ├── web.xml              # 🗺️ Configuration Servlets (OBLIGATOIRE)
     │   │       │   └── views/               # 📄 JSP protégées (accès via servlets)
     │   │       │       ├── common/
@@ -127,6 +128,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │       └── java/com/bloodbank/
     │           ├── service/
     │           │   ├── MatchingServiceTest.java      # Test compatibilité sanguine
+    │           │   ├── DonorServiceTest.java      # Test donor eligiblity
     │           │   └── ValidationServiceTest.java    # Test critères éligibilité
     │           │
     │           └── util/
@@ -135,9 +137,6 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │
     ├── docs/
     │   └── class-diagram.png                # Diagramme de classe UML
-    │
-    └── sql/
-        └── schema.sql                       # Script création tables PostgreSQL
 
 ---
 
@@ -152,7 +151,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 ✅ Ensure a donor can give only 1 unit at a time and a recipient receives the required units  
 ✅ Sort recipients by urgency (CRITICAL → URGENT → NORMAL)  
 ✅ Display error messages for invalid input or violations of business rules  
-✅ Persistence via **JPA/Hibernate + MySQL/PostgreSQL**  
+✅ Persistence via **JPA/Hibernate + MySQL/PostgresSQL**  
 ✅ Apply MVC architecture with layered design
 
 ---
@@ -160,7 +159,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 ## 📋 Prerequisites
 
 * **JDK 17+** installed (`java -version`)
-* **MySQL or PostgreSQL** installed and accessible
+* **MySQL or PostgresSQL** installed and accessible
 * **Apache Tomcat** installed and configured
 * **An IDE** (Eclipse, IntelliJ IDEA, NetBeans)
 * **Git** for cloning the project
@@ -176,13 +175,13 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
    cd Ibrahim_Nidam_GBS
    ```
 
-2. **Create the database (PostgreSQL example):**
+2. **Create the database (PostgresSQL example):**
 
     ```bash
     CREATE DATABASE blood_bank_db;
     ```
 
-2. **Configure environment variables (.env file):**
+3. **Configure environment variables (.env file):**
 
     ```bash
     DB_URL=jdbc:postgresql://localhost:5432/blood_bank_db
@@ -215,7 +214,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 1. **Test Categories :**
 
 | Test Class              | Description                                                       |
-| ----------------------- | ----------------------------------------------------------------- |
+|-------------------------|-------------------------------------------------------------------|
 | `ValidationServiceTest` | Verifies donor/receiver eligibility rules                         |
 | `MatchingServiceTest`   | Validates donor–receiver compatibility                            |
 | `CompatibilityUtilTest` | Checks blood type compatibility matrix                            |
@@ -230,13 +229,13 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 
 ---
 
-📊 Diagramme de classes
+📊 Class Diagram
 
 ![Architecture](docs/architecture.png)
 
 ---
 
-📸 Captures d’écran de l’application
+📸 Application ScreenShots
 
 ![Architecture](docs/MainMenu.png)
 
@@ -266,11 +265,11 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 
 Duration : **06/10/2025 → 14/10/2025** (7 jours)
 
-**Outils :**
+**utils :**
 
 * GitHub for version control
 * Jira for task tracking
-* Modalités d’évaluation :
+* Modality valuation :
 
     * Technical & client presentation
     * Demonstration of features

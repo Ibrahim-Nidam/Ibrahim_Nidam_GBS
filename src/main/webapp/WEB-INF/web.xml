@@ -1,4 +1,5 @@
-<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" 
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
                              https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
@@ -6,13 +7,36 @@
 
     <display-name>Blood Bank Management</display-name>
 
+    <!-- Servlet Definition -->
     <servlet>
         <servlet-name>DonorServlet</servlet-name>
         <servlet-class>com.bloodbank.controller.DonorServlet</servlet-class>
     </servlet>
+
+    <!-- Servlet Mappings -->
     <servlet-mapping>
         <servlet-name>DonorServlet</servlet-name>
         <url-pattern>/donor</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DonorServlet</servlet-name>
+        <url-pattern>/donor/add</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DonorServlet</servlet-name>
+        <url-pattern>/donor/list</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DonorServlet</servlet-name>
+        <url-pattern>/donor/edit</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DonorServlet</servlet-name>
+        <url-pattern>/donor/delete</url-pattern>
+    </servlet-mapping>
 
+    <!-- Welcome File -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
 </web-app>
