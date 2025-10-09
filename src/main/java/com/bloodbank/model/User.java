@@ -10,7 +10,7 @@ import jakarta.persistence.*;
 @MappedSuperclass
 public abstract class User {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(columnDefinition = "UUID", updatable = false, nullable = false)
     private UUID id;
 
