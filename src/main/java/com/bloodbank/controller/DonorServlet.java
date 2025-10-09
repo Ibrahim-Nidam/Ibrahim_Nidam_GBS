@@ -9,10 +9,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.bloodbank.model.Donor;
-import com.bloodbank.model.enums.BloodGroup;
-import com.bloodbank.model.enums.MedicalCondition;
-import com.bloodbank.model.enums.Rhesus;
-import com.bloodbank.model.enums.Sex;
+import com.bloodbank.model.enums.*;
 import com.bloodbank.repository.DonorRepository;
 import com.bloodbank.service.DonorService;
 
@@ -91,11 +88,21 @@ public class DonorServlet extends HttpServlet {
         req.setAttribute("medicalConditions", MedicalCondition.values());
         req.getRequestDispatcher("/WEB-INF/views/donor/form.jsp").forward(req, res);
     }
-    
-    private void listDonors(HttpServletRequest req, HttpServletResponse res) 
-        throws ServletException, IOException {
-        List<Donor> donors = donorRepository.findAll();
+
+    private void listDonors(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        String statusParam = req.getParameter("status");
+        DonorStatus status = null;
+        if (statusParam != null && !statusParam.isEmpty()) {
+            try {
+                status = DonorStatus.valueOf(statusParam.toUpperCase());
+            } catch (IllegalArgumentException e) {
+                req.setAttribute("errorMessage", "Invalid status filter: " + statusParam);
+            }
+        }
+        List<Donor> donors = donorService.getDonorsByStatus(status);
         req.setAttribute("donors", donors);
+        req.setAttribute("statusOptions", DonorStatus.values());
         req.getRequestDispatcher("/WEB-INF/views/donor/list.jsp").forward(req, res);
     }
     
