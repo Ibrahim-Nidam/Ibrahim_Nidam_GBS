@@ -2,6 +2,7 @@ package com.bloodbank.service;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.List;
 
 import com.bloodbank.model.Donor;
 import com.bloodbank.model.enums.DonorStatus;
@@ -27,5 +28,15 @@ public class DonorService {
         }
 
         donorRepository.save(donor);
+    }
+
+    public List<Donor> getDonorsByStatus(DonorStatus status){
+        List<Donor> allDonors = donorRepository.findAll();
+        if(status == null){
+            return allDonors;
+        }
+        return allDonors.stream()
+                .filter(donor -> donor.getStatus() == status)
+                .toList();
     }
 }
