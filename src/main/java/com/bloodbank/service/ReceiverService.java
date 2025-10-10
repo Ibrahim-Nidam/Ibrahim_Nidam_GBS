@@ -20,8 +20,8 @@ public class ReceiverService {
         return repository.findById(id);
     }
 
-    public List<Receiver> getAllReceivers() {
-        return repository.findAll();
+    public List<Receiver> getAllReceivers(ReceiverPriority priority) {
+        return repository.findAll(priority);
     }
 
     public void updateReceiver(Receiver receiver) {
