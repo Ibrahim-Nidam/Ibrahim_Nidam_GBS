@@ -28,15 +28,18 @@ public class DonorRepository {
 
     }
 
-    public Donor findById(UUID userId){
+    public Donor findById(UUID userId) {
         EntityManager em = JpaUtil.getEntityManager();
-
-        try{
-            return em.find(Donor.class, userId);
+        try {
+            Donor donor = em.find(Donor.class, userId);
+            System.out.println("Donor: " + donor);
+            if (donor != null) {
+                System.out.println("Medical Conditions: " + donor.getMedicalConditions());
+            }
+            return donor;
         } finally {
             em.close();
         }
-
     }
 
     public void update(Donor donor){
