@@ -39,4 +39,24 @@ public class DonorService {
                 .filter(donor -> donor.getStatus() == status)
                 .toList();
     }
+
+    public void deleteDonor(Donor donor){
+        donorRepository.delete(donor);
+    }
+
+    public void updateDonor(Donor donor) throws IllegalArgumentException {
+        updateDonorStatus(donor);
+        donorRepository.update(donor);
+    }
+
+    private void updateDonorStatus(Donor donor) {
+        int age = Period.between(donor.getDayOfBirth(), LocalDate.now()).getYears();
+        boolean eligible = true;
+
+        if (age < 18 || age > 65) eligible = false;
+        if (donor.getWeight() < 50) eligible = false;
+        if (donor.getMedicalConditions() != null && !donor.getMedicalConditions().isEmpty()) eligible = false;
+
+        donor.setStatus(eligible ? DonorStatus.AVAILABLE : DonorStatus.INELIGIBLE);
+    }
 }
