@@ -4,7 +4,7 @@
 <jsp:include page="/WEB-INF/views/common/navbar.jsp" />
 
 <div class="container mx-auto py-8 px-4">
-    <h2 class="text-3xl font-bold text-gray-800 mb-6">🩸 ${donor.id == null ? 'Ajouter un Donneur' : 'Modifier un Donneur'}</h2>
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">${donor.id == null ? 'Ajouter un Donneur' : 'Modifier un Donneur'}</h2>
 
     <c:if test="${not empty errorMessage}">
         <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded" role="alert">
@@ -17,7 +17,7 @@
         </div>
     </c:if>
 
-    <form action="${pageContext.request.contextPath}/donor/${donor.id == null ? 'add' : 'update'}" method="post" class="bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
+    <form action="${pageContext.request.contextPath}/donor/${donor.id == null ? 'add' : 'edit'}" method="post" class="bg-white p-6 rounded-lg shadow-lg max-w-2xl mx-auto">
         <c:if test="${donor.id != null}">
             <input type="hidden" name="id" value="${donor.id}" />
         </c:if>
@@ -40,7 +40,7 @@
 
         <div class="mb-4">
             <label for="phone" class="block text-gray-700 font-semibold mb-1">Téléphone :</label>
-            <input type="tel" id="phone" name="phone" value="${donor.phone}" class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-red-400" required pattern="[0-9]{10}" title="Le numéro de téléphone doit contenir 10 chiffres." />
+            <input type="tel" id="phone" name="phone" value="${donor.phoneNumber}" class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-red-400" required pattern="[0-9]{10}" title="Le numéro de téléphone doit contenir 10 chiffres." />
         </div>
 
         <div class="mb-4">
@@ -87,9 +87,18 @@
             <label class="block text-gray-700 font-semibold mb-1">Conditions médicales :</label>
             <div class="grid grid-cols-2 gap-2">
                 <c:forEach var="condition" items="${medicalConditions}">
+                    <c:set var="isChecked" value="false" />
+                    <c:if test="${not empty donor}">
+                        <c:forEach var="donorCondition" items="${donor.medicalConditions}">
+                            <c:if test="${donorCondition eq condition}">
+                                <c:set var="isChecked" value="true" />
+                            </c:if>
+                        </c:forEach>
+                    </c:if>
                     <label class="flex items-center">
-                        <input type="checkbox" name="medicalConditions" value="${condition}" ${donor.medicalConditions.contains(condition) ? 'checked' : ''} class="mr-2" />
-                        ${condition}
+                        <input type="checkbox" name="medicalConditions" value="${condition}"
+                            ${isChecked ? 'checked' : ''} class="mr-2" />
+                            ${condition}
                     </label>
                 </c:forEach>
             </div>

@@ -1,5 +1,6 @@
 package com.bloodbank.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import com.bloodbank.model.enums.DonorStatus;
 import com.bloodbank.model.enums.MedicalCondition;
@@ -25,12 +26,12 @@ public class Donor extends User {
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private DonorStatus status = DonorStatus.AVAILABLE;
-    
+
     @ElementCollection(targetClass = MedicalCondition.class)
     @Enumerated(EnumType.STRING)
     @CollectionTable(name = "donor_conditions", joinColumns = @JoinColumn(name = "donor_id"))
     @Column(name = "condition")
-    private List<MedicalCondition> medicalConditions;
+    private List<MedicalCondition> medicalConditions = new ArrayList<>();
     
     @OneToMany(mappedBy = "donor", cascade = CascadeType.ALL)
     private List<Association> associations;

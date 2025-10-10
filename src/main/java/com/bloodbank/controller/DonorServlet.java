@@ -79,8 +79,8 @@ public class DonorServlet extends HttpServlet {
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Server error: " + e.getMessage());
         }
     }
-    
-    private void showAddForm(HttpServletRequest req, HttpServletResponse res) 
+
+    private void showAddForm(HttpServletRequest req, HttpServletResponse res)
         throws ServletException, IOException {
         req.setAttribute("bloodGroups", BloodGroup.values());
         req.setAttribute("rhesusOptions", Rhesus.values());
@@ -105,9 +105,9 @@ public class DonorServlet extends HttpServlet {
         req.setAttribute("statusOptions", DonorStatus.values());
         req.getRequestDispatcher("/WEB-INF/views/donor/list.jsp").forward(req, res);
     }
-    
-    private void showEditForm(HttpServletRequest req, HttpServletResponse res) 
-        throws ServletException, IOException {
+
+    private void showEditForm(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
         String id = req.getParameter("id");
         if (id != null && !id.isEmpty()) {
             try {
@@ -148,9 +148,9 @@ public class DonorServlet extends HttpServlet {
             }
         }
     }
-    
-    private void updateDonor(HttpServletRequest req, HttpServletResponse res) 
-        throws IOException, ServletException {
+
+    private void updateDonor(HttpServletRequest req, HttpServletResponse res)
+            throws IOException, ServletException {
         try {
             String id = req.getParameter("id");
             if (id == null || id.isEmpty()) {
@@ -159,7 +159,8 @@ public class DonorServlet extends HttpServlet {
             Donor donor = donorRepository.findById(UUID.fromString(id));
             if (donor != null) {
                 updateDonorFromRequest(donor, req);
-                donorRepository.update(donor);
+                donorService.updateDonor(donor);
+                //req.getSession().setAttribute("successMessage", "Donor modified successfully.");
                 res.sendRedirect(req.getContextPath() + "/donor/list");
             } else {
                 res.sendError(HttpServletResponse.SC_NOT_FOUND, "Donor not found");
@@ -169,7 +170,7 @@ public class DonorServlet extends HttpServlet {
             showEditForm(req, res);
         } catch (RollbackException e) {
             if (e.getCause() instanceof org.hibernate.exception.ConstraintViolationException) {
-                req.setAttribute("errorMessage", "Erreur : Le CIN saisi existe déjà. Veuillez utiliser un CIN unique.");
+                req.setAttribute("errorMessage", "Erreur : CIN already exists.");
                 showEditForm(req, res);
             } else {
                 throw e;
@@ -198,55 +199,57 @@ public class DonorServlet extends HttpServlet {
         updateDonorFromRequest(donor, req);
         return donor;
     }
-    
+
     private void updateDonorFromRequest(Donor donor, HttpServletRequest req) {
-    Map<String, String> params = extractAndValidateParams(req);
-    applyParamsToDonor(donor, params, req.getParameterValues("medicalConditions"));
-}
-
-private Map<String, String> extractAndValidateParams(HttpServletRequest req) {
-    Map<String, String> params = new HashMap<>();
-    params.put("firstName", req.getParameter("firstName"));
-    params.put("lastName", req.getParameter("lastName"));
-    params.put("cin", req.getParameter("cin"));
-    params.put("sex", req.getParameter("sex"));
-    params.put("dayOfBirth", req.getParameter("dayOfBirth"));
-    params.put("bloodGroup", req.getParameter("bloodGroup"));
-    params.put("rhesus", req.getParameter("rhesus"));
-    params.put("weight", req.getParameter("weight"));
-
-    // Validate required fields
-    for (Map.Entry<String, String> entry : params.entrySet()) {
-        if (entry.getValue() == null || entry.getValue().trim().isEmpty()) {
-            throw new IllegalArgumentException("Champ requis manquant : " + entry.getKey());
-        }
+        Map<String, String> params = extractAndValidateParams(req);
+        applyParamsToDonor(donor, params, req.getParameterValues("medicalConditions"));
     }
 
-    return params;
-}
+    private Map<String, String> extractAndValidateParams(HttpServletRequest req) {
+        Map<String, String> params = new HashMap<>();
+        params.put("firstName", req.getParameter("firstName"));
+        params.put("lastName", req.getParameter("lastName"));
+        params.put("cin", req.getParameter("cin"));
+        params.put("phone", req.getParameter("phone")); // Add this line
+        params.put("sex", req.getParameter("sex"));
+        params.put("dayOfBirth", req.getParameter("dayOfBirth"));
+        params.put("bloodGroup", req.getParameter("bloodGroup"));
+        params.put("rhesus", req.getParameter("rhesus"));
+        params.put("weight", req.getParameter("weight"));
 
-private void applyParamsToDonor(Donor donor, Map<String, String> params, String[] conditions) {
-    try {
-        donor.setFirstName(params.get("firstName").trim());
-        donor.setLastName(params.get("lastName").trim());
-        donor.setCin(params.get("cin").trim());
-        donor.setSex(Sex.valueOf(params.get("sex")));
-        donor.setDayOfBirth(LocalDate.parse(params.get("dayOfBirth")));
-        donor.setBloodGroup(BloodGroup.valueOf(params.get("bloodGroup")));
-        donor.setRhesus(Rhesus.valueOf(params.get("rhesus")));
-        donor.setWeight(Double.parseDouble(params.get("weight")));
-
-        if (conditions != null) {
-            List<MedicalCondition> list = Arrays.stream(conditions)
-                    .map(MedicalCondition::valueOf)
-                    .toList();
-            donor.setMedicalConditions(list);
-        } else {
-            donor.setMedicalConditions(List.of());
+        // Validate required fields
+        for (Map.Entry<String, String> entry : params.entrySet()) {
+            if (entry.getValue() == null || entry.getValue().trim().isEmpty()) {
+                throw new IllegalArgumentException("Champ requis manquant : " + entry.getKey());
+            }
         }
-    } catch (IllegalArgumentException e) {
-        throw new IllegalArgumentException("Format de données invalide : " + e.getMessage());
+
+        return params;
     }
-}
+
+    private void applyParamsToDonor(Donor donor, Map<String, String> params, String[] conditions) {
+        try {
+            donor.setFirstName(params.get("firstName").trim());
+            donor.setLastName(params.get("lastName").trim());
+            donor.setCin(params.get("cin").trim());
+            donor.setPhoneNumber(params.get("phone").trim()); // Add this line (note the typo in your User class)
+            donor.setSex(Sex.valueOf(params.get("sex")));
+            donor.setDayOfBirth(LocalDate.parse(params.get("dayOfBirth")));
+            donor.setBloodGroup(BloodGroup.valueOf(params.get("bloodGroup")));
+            donor.setRhesus(Rhesus.valueOf(params.get("rhesus")));
+            donor.setWeight(Double.parseDouble(params.get("weight")));
+
+            if (conditions != null) {
+                List<MedicalCondition> list = Arrays.stream(conditions)
+                        .map(MedicalCondition::valueOf)
+                        .toList();
+                donor.setMedicalConditions(list);
+            } else {
+                donor.setMedicalConditions(List.of());
+            }
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Format de données invalide : " + e.getMessage());
+        }
+    }
 
 }
