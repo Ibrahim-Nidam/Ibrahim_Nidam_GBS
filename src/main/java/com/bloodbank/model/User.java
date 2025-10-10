@@ -45,7 +45,7 @@ public abstract class User {
     public void setFirstName(String firstName){ this.firstName = firstName; }
     public void setLastName(String lastName){ this.lastName = lastName; }
     public void setCin(String cin){ this.cin = cin; }
-    public void SetPhoneNumber(String phoneNumber){ this.phoneNumber = phoneNumber; }
+    public void setPhoneNumber(String phoneNumber){ this.phoneNumber = phoneNumber; }
     public void setDayOfBirth(LocalDate dayOfBirth){ this.dayOfBirth = dayOfBirth; }
     public void setSex(Sex sex){ this.sex = sex; }
 
