@@ -7,13 +7,13 @@
 
     <display-name>Blood Bank Management</display-name>
 
-    <!-- Servlet Definition -->
+    <!-- Servlet Definition for Donor -->
     <servlet>
         <servlet-name>DonorServlet</servlet-name>
         <servlet-class>com.bloodbank.controller.DonorServlet</servlet-class>
     </servlet>
 
-    <!-- Servlet Mappings -->
+    <!-- Servlet Mappings for Donor -->
     <servlet-mapping>
         <servlet-name>DonorServlet</servlet-name>
         <url-pattern>/donor</url-pattern>
@@ -33,6 +33,32 @@
     <servlet-mapping>
         <servlet-name>DonorServlet</servlet-name>
         <url-pattern>/donor/delete</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet Definition for Receiver -->
+    <servlet>
+        <servlet-name>ReceiverServlet</servlet-name>
+        <servlet-class>com.bloodbank.controller.ReceiverServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ReceiverServlet</servlet-name>
+        <url-pattern>/receiver</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReceiverServlet</servlet-name>
+        <url-pattern>/receiver/add</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReceiverServlet</servlet-name>
+        <url-pattern>/receiver/list</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReceiverServlet</servlet-name>
+        <url-pattern>/receiver/edit</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReceiverServlet</servlet-name>
+        <url-pattern>/receiver/delete</url-pattern>
     </servlet-mapping>
 
     <!-- Welcome File -->
