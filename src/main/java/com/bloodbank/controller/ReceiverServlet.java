@@ -86,8 +86,24 @@ public class ReceiverServlet extends HttpServlet {
     }
 
     private void listReceivers(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        List<Receiver> receivers = service.getAllReceivers();
-        request.setAttribute("receivers", receivers);
-        request.getRequestDispatcher("/WEB-INF/views/receiver/list.jsp").forward(request, response);
+        try {
+            String priorityParam = request.getParameter("priority");
+            ReceiverPriority priority = null;
+            if (priorityParam != null && !priorityParam.isEmpty() && !priorityParam.equals("ALL")) {
+                try {
+                    priority = ReceiverPriority.valueOf(priorityParam);
+                } catch (IllegalArgumentException e) {
+                    logger.warn("Invalid priority parameter: {}", priorityParam);
+                }
+            }
+            List<Receiver> receivers = service.getAllReceivers(priority);
+            request.setAttribute("receivers", receivers);
+            request.setAttribute("selectedPriority", priorityParam != null ? priorityParam : "ALL");
+            request.getRequestDispatcher("/WEB-INF/views/receiver/list.jsp").forward(request, response);
+        } catch (Exception e) {
+            logger.error("Error fetching receivers", e);
+            request.setAttribute("error", "Erreur lors de la récupération des receveurs");
+            request.getRequestDispatcher("/WEB-INF/views/error.jsp").forward(request, response);
+        }
     }
 }
