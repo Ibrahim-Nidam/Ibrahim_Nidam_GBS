@@ -79,6 +79,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │   │   │       │       ├── BloodGroup.java
     │   │   │       │       ├── Rhesus.java
     │   │   │       │       ├── DonorStatus.java
+    │   │   │       │       ├── MedicalCondition.java
     │   │   │       │       ├── ReceiverPriority.java
     │   │   │       │       ├── ReceiverState.java
     │   │   │       │       └── Sex.java
@@ -95,7 +96,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │   │   │
     │   │   └── webapp/
     │   │       ├── WEB-INF/
-    │   │       │   ├── index.jsp                # Page d'accueil / menu navigation
+    │   │       │   ├── index.jsp            # Page d'accueil / menu navigation
     │   │       │   ├── web.xml              # 🗺️ Configuration Servlets (OBLIGATOIRE)
     │   │       │   └── views/               # 📄 JSP protégées (accès via servlets)
     │   │       │       ├── common/
