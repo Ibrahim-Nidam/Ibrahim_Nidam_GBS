@@ -25,7 +25,7 @@ public class ReceiverService {
     }
 
     public void updateReceiver(Receiver receiver) {
-        updateState(receiver);
+        //updateState(receiver);
         repository.update(receiver);
     }
 

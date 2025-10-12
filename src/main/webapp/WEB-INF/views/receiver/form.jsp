@@ -16,7 +16,7 @@
     <div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl mx-auto">
         <h2 class="text-3xl font-bold text-red-600 mb-6">${receiver == null ? 'Nouveau Receveur' : 'Modifier Receveur'}</h2>
 
-        <form action="${pageContext.request.contextPath}/receiver${receiver != null ? '/edit?id=' + receiver.id : '/add'}" method="POST" class="space-y-4">
+        <form action="${pageContext.request.contextPath}/receiver${receiver != null ? '/edit?id=' : '/add'}${receiver != null ? receiver.id : ''}" method="POST" class="space-y-4">
             <input type="hidden" name="id" value="<c:out value='${receiver.id}' />">
 
             <div>
