@@ -12,8 +12,6 @@
         <servlet-name>DonorServlet</servlet-name>
         <servlet-class>com.bloodbank.controller.DonorServlet</servlet-class>
     </servlet>
-
-    <!-- Servlet Mappings for Donor -->
     <servlet-mapping>
         <servlet-name>DonorServlet</servlet-name>
         <url-pattern>/donor</url-pattern>
@@ -59,6 +57,24 @@
     <servlet-mapping>
         <servlet-name>ReceiverServlet</servlet-name>
         <url-pattern>/receiver/delete</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet Definition for Association -->
+    <servlet>
+        <servlet-name>AssociationServlet</servlet-name>
+        <servlet-class>com.bloodbank.controller.AssociationServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AssociationServlet</servlet-name>
+        <url-pattern>/association/match</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AssociationServlet</servlet-name>
+        <url-pattern>/association/associate</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AssociationServlet</servlet-name>
+        <url-pattern>/association/list</url-pattern>
     </servlet-mapping>
 
     <!-- Welcome File -->
