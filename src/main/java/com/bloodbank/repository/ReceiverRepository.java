@@ -31,7 +31,11 @@ public class ReceiverRepository {
     public Receiver findById(UUID id) {
         EntityManager em = JpaUtil.getEntityManager();
         try {
-            return em.find(Receiver.class, id);
+            Receiver receiver = em.find(Receiver.class, id);
+            if (receiver != null) {
+                receiver.getAssociations().size();
+            }
+            return receiver;
         } finally {
             em.close();
         }
