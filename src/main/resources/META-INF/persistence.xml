@@ -7,19 +7,19 @@
 
     <persistence-unit name="BloodBankPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-        
+
         <!-- Entity classes -->
         <class>com.bloodbank.model.Donor</class>
         <class>com.bloodbank.model.Receiver</class>
         <class>com.bloodbank.model.Association</class>
-        
+
         <properties>
             <!-- Database connection -->
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/banque_sang_db"/>
             <property name="jakarta.persistence.jdbc.user" value="${DB_USER}"/>
             <property name="jakarta.persistence.jdbc.password" value="${DB_PASS}"/>
-            
+
             <!-- Hibernate settings -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
             <property name="hibernate.hbm2ddl.auto" value="update"/>
@@ -27,5 +27,4 @@
             <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>
-
 </persistence>

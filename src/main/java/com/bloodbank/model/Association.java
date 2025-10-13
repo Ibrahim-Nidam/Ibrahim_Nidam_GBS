@@ -1,6 +1,8 @@
 package com.bloodbank.model;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.UUID;
 import jakarta.persistence.*;
 
@@ -30,6 +32,13 @@ public class Association {
     // Constructor
     public Association() {
         this.associationDate = LocalDateTime.now();
+    }
+
+    public Date getAssociationDateAsDate() {
+        if (this.associationDate == null) {
+            return null;
+        }
+        return Date.from(this.associationDate.atZone(ZoneId.systemDefault()).toInstant());
     }
 
     public UUID getId() { return id; }
