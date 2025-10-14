@@ -96,7 +96,6 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │   │   │
     │   │   └── webapp/
     │   │       ├── WEB-INF/
-    │   │       │   ├── index.jsp            # Page d'accueil / menu navigation
     │   │       │   ├── web.xml              # 🗺️ Configuration Servlets (OBLIGATOIRE)
     │   │       │   └── views/               # 📄 JSP protégées (accès via servlets)
     │   │       │       ├── common/
@@ -113,6 +112,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │   │       │       │   └── list.jsp     # Liste triée par priorité
     │   │       │       │
     │   │       │       └── association/
+    │   │       │           ├── list.jsp     # List des Associations
     │   │       │           └── match.jsp    # Interface d'association donneur-receveur
     │   │       │
     │   │       ├── assets/
@@ -133,8 +133,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │           │   └── ValidationServiceTest.java    # Test critères éligibilité
     │           │
     │           └── util/
-    │               ├── JpaUtilTest.java
-    │               └── CompatibilityUtilTest.java    # Test matrice compatibilité
+    │               └── JpaUtilTest.java
     │
     ├── docs/
     │   └── class-diagram.png                # Diagramme de classe UML
