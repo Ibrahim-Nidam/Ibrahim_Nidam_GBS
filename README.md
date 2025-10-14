@@ -32,10 +32,10 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 * **JPA/Hibernate** for ORM
 * **Collections API & Stream API** (map, filter, reduce, Optional)
 * **JUnit** for unit testing
-* **CSS / Bootstrap / Tailwind** for UI styling
+* **Tailwind** for UI styling
 * **Apache Tomcat** as web server
 * **Git & GitHub** for version control
-* **Logging** via `java.util.logging` or `SLF4J`
+* **Logging** via `java.util.logging`
 
 ---
 
@@ -46,7 +46,6 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     ├── pom.xml                              # Configuration Maven (dépendances JEE)
     ├── README.md                            # Documentation du projet
     ├── .gitignore                           # Ignore target/, .idea/, *.class, etc.
-    ├── .env                           
     │
     ├── src/
     │   ├── main/
@@ -62,7 +61,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │   │   │       │   ├── DonorService.java
     │   │   │       │   ├── ReceiverService.java
     │   │   │       │   ├── MatchingService.java
-    │   │   │       │   └── ValidationService.java
+    │   │   │       │   └── AssociationService.java
     │   │   │       │
     │   │   │       ├── repository/          # 🗄️ ACCÈS BASE DE DONNÉES (DAO)
     │   │   │       │   ├── DonorRepository.java
@@ -86,11 +85,10 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │   │   │       │
     │   │   │       └── util/                # 🛠️ UTILITAIRES
     │   │   │           ├── LoggerUtil.java
-    │   │   │           ├── CompatibilityUtil.java
-    │   │   │           ├── EnvLoader.java
-    │   │   │           └── ValidationUtil.java
+    │   │   │           └── EnvLoader.java
     │   │   │
     │   │   ├── resources/
+    │   │   │   ├── .env                     # ⚙️ enviorement variables
     │   │   │   └── META-INF/
     │   │   │       └── persistence.xml      # ⚙️ Configuration JPA/Hibernate
     │   │   │
@@ -129,8 +127,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
     │       └── java/com/bloodbank/
     │           ├── service/
     │           │   ├── MatchingServiceTest.java      # Test compatibilité sanguine
-    │           │   ├── DonorServiceTest.java      # Test donor eligiblity
-    │           │   └── ValidationServiceTest.java    # Test critères éligibilité
+    │           │   └── DonorServiceTest.java         # Test donor eligiblity
     │           │
     │           └── util/
     │               └── JpaUtilTest.java
@@ -151,7 +148,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 ✅ Ensure a donor can give only 1 unit at a time and a recipient receives the required units  
 ✅ Sort recipients by urgency (CRITICAL → URGENT → NORMAL)  
 ✅ Display error messages for invalid input or violations of business rules  
-✅ Persistence via **JPA/Hibernate + MySQL/PostgresSQL**  
+✅ Persistence via **JPA/Hibernate + PostgresSQL**  
 ✅ Apply MVC architecture with layered design
 
 ---
@@ -159,9 +156,9 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 ## 📋 Prerequisites
 
 * **JDK 17+** installed (`java -version`)
-* **MySQL or PostgresSQL** installed and accessible
+* **PostgresSQL** installed and accessible
 * **Apache Tomcat** installed and configured
-* **An IDE** (Eclipse, IntelliJ IDEA, NetBeans)
+* **An IDE** (VsCode, IntelliJ IDEA)
 * **Git** for cloning the project
 
 ---
@@ -229,27 +226,26 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 
 ---
 
-📊 Class Diagram
+## 📊 Class Diagram
 
 ![Architecture](docs/architecture.png)
 
 ---
 
-📸 Application ScreenShots
+## 📸 Application ScreenShots
 
-![Architecture](docs/MainMenu.png)
+![Architecture](docs/acceuil.png)
 
+![Architecture](docs/donor.png)
 
-![Architecture](docs/WalletList.png)
+![Architecture](docs/receiver.png)
 
-![Architecture](docs/WalletMenu.png)
-
-![Architecture](docs/TransanctionInMempool.png)
+![Architecture](docs/association.png)
 
 
 ---
 
-✅ Performance Criteria
+## ✅ Performance Criteria
 
 * Developed strictly with **Java 8+**
 * Respect for MVC layered architecture
@@ -261,7 +257,7 @@ The application follows **SOLID principles**, uses **MVC architecture**, **Repos
 
 ---
 
-📅 Project Management
+## 📅 Project Management
 
 Duration : **06/10/2025 → 14/10/2025** (7 jours)
 
