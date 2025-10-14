@@ -61,4 +61,4 @@ build/
 .DS_Store
 Thumbs.db
 .vscode
-.env
+src/main/resources/.env
